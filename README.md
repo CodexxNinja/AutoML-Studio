@@ -257,22 +257,9 @@ python app.py
 
 Open in your browser:
 
-### http://127.0.0.1:5000
+## http://127.0.0.1:5000
 
 </div>
-
----
-
-## ✦ What's Next?
-
-Future development plans:
-
-- [ ] Download trained models as `.joblib` files.
-- [ ] Generate reusable Python prediction snippets.
-- [ ] Display class-wise prediction probabilities.
-- [ ] Integrate additional machine learning algorithms.
-- [ ] Add hyperparameter optimization.
-- [ ] Enhance model comparison and reporting.
 
 ---
 

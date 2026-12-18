@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard — AutoML Studio{% endblock %}
+{% block content %}
+
+<header class="page-head split-head">
+    <div>
+        <h1>Model Leaderboard</h1>
+    </div>
+    <div class="kpi-row">
+        <div class="kpi-chip">
+            <span class="kpi-value">{{ problem_type|capitalize }}</span>
+            <span class="kpi-name">Task</span>
+        </div>
+        <div class="kpi-chip">
+            <span class="kpi-value mono">{{ target_column }}</span>
+            <span class="kpi-name">Target</span>
+        </div>
+        <div class="report-dropdown" id="reportDropdown">
+            <button type="button" class="btn btn-primary dropdown-trigger" id="reportDropdownBtn" aria-expanded="false" aria-haspopup="true">
+                Download Report
+                <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="dropdown-menu" id="reportDropdownMenu" hidden>
+                <a href="{{ url_for('download_report', fmt='pdf') }}" class="dropdown-item">
+                    <strong>PDF Report</strong>
+                    <span>Charts, insights &amp; summary</span>
+                </a>
+                <a href="{{ url_for('download_report', fmt='csv') }}" class="dropdown-item">
+                    <strong>CSV Report</strong>
+                    <span>Tables &amp; metrics for analysis</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="winner-card">
+    <div class="winner-main">
+        <span class="winner-eyebrow">Best Model</span>
+        <h2>{{ best_model }}</h2>
+        <p>Top-ranked model{% if filename %} for {{ filename }}{% endif %}.</p>
+    </div>
+    <div class="winner-score">
+        <span class="winner-metric-val mono">{{ leaderboard[0].primary_score }}{{ '%' if problem_type == 'classification' }}</span>
+        <span class="winner-metric-name">{{ leaderboard[0].primary_metric }}</span>
+    </div>
+</section>
+
+<section class="surface panel results-section">
+    <div class="panel-head">
+        <h2>Leaderboard</h2>
+    </div>
+    <div class="table-scroll">
+        <table class="studio-table leaderboard-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Model</th>
+                    <th class="num">{{ leaderboard[0].primary_metric }}</th>
+                    <th class="num">{{ leaderboard[0].secondary_metric }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for model in leaderboard %}
+                <tr class="{{ 'is-winner' if loop.index == 1 else '' }}">
+                    <td class="mono rank-cell">
+                        {% if loop.index == 1 %}
+                            <span class="rank-badge">1</span>
+                        {% else %}
+                            {{ loop.index }}
+                        {% endif %}
+                    </td>
+                    <td class="strong-cell">{{ model.name }}</td>
+                    <td class="num mono">
+                        <strong>{{ model.primary_score }}{{ '%' if problem_type == 'classification' }}</strong>
+                    </td>
+                    <td class="num mono">{{ model.secondary_score }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% if model_report %}
+<section class="surface panel model-report-panel">
+    <div class="panel-head panel-head-inline">
+        <h2>Model Report</h2>
+        <span class="report-scores mono">Train {{ model_report.metric_name }}: {{ model_report.train_score }} · Test {{ model_report.metric_name }}: {{ model_report.test_score }}</span>
+    </div>
+    <div class="report-list">
+        {% for item in model_report['items'] %}
+        <div class="report-item is-{{ item.status }}">
+            <div class="report-title-row">
+                <strong>{{ item.title }}</strong>
+            </div>
+            <p class="report-detail">{{ item.detail }}</p>
+            {% if item.recommendation %}
+            <p class="report-rec">{{ item.recommendation }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if feature_importance_chart or confusion_matrix_chart %}
+<div class="eval-charts-grid">
+    {% if feature_importance_chart %}
+    <section class="surface panel">
+        <div class="panel-head panel-head-inline">
+            <h2>Feature Importance</h2>
+            {% if feature_importance|length > 15 %}
+            <span class="kpi-name">Top 15 of {{ feature_importance|length }}</span>
+            {% endif %}
+        </div>
+        <div class="eval-chart-wrap">
+            <img src="{{ feature_importance_chart }}" alt="Feature Importance Chart ({{ best_model }})" class="chart-zoomable">
+        </div>
+    </section>
+    {% endif %}
+
+    {% if confusion_matrix_chart %}
+    <section class="surface panel">
+        <div class="panel-head">
+            <h2>Confusion Matrix</h2>
+        </div>
+        <div class="eval-chart-wrap">
+            <img src="{{ confusion_matrix_chart }}" alt="Confusion Matrix ({{ best_model }})" class="chart-zoomable">
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endif %}
+
+<section class="surface panel export-panel">
+    <div class="panel-head panel-head-inline">
+        <div>
+            <h2>Export Model</h2>
+            <p class="export-sub">Includes the preprocessing pipeline and best trained model (<span class="mono">{{ model_filename }}</span>).</p>
+        </div>
+        <a href="{{ url_for('download_model') }}" class="btn btn-primary">Download Model</a>
+    </div>
+
+    <div class="code-box">
+        <div class="code-box-head">
+            <span class="mono">predict.py</span>
+            <button type="button" class="copy-code-btn" data-copy-target="usageSnippet">Copy</button>
+        </div>
+        <pre class="code-pre"><code id="usageSnippet" class="mono">{{ usage_snippet }}</code></pre>
+    </div>
+</section>
+
+<div class="footer-actions">
+    <a href="{{ url_for('configure') }}" class="btn btn-ghost">Back to Dataset</a>
+    <a href="{{ url_for('upload') }}" class="btn btn-primary">Start Over</a>
+</div>
+
+{% endblock %}

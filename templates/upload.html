@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Upload — AutoML Studio{% endblock %}
+{% block content %}
+
+<header class="page-head">
+    <h1>Upload Dataset</h1>
+    <p class="lead">Drop a CSV file to profile your data, train models, and explore results.</p>
+</header>
+
+<section class="upload-stage">
+    <div id="uploadClientError" class="flash flash-error" hidden></div>
+    <div class="surface upload-card">
+        <form method="POST" enctype="multipart/form-data" class="upload-form">
+            <label for="file" class="drop-zone" id="dropZone">
+                <input type="file" name="file" id="file" accept=".csv" required class="file-input-hidden">
+                <div class="drop-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </div>
+                <span id="dropZoneText" class="drop-text">Drop a .csv file here or click to browse</span>
+                <span class="drop-meta">Max 15 MB · Minimum 2 columns</span>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block" data-loading-text="Uploading...">Continue</button>
+        </form>
+    </div>
+
+    <div class="specs-strip">
+        <div class="spec-item">
+            <strong>Target Column</strong>
+            <span>Select any column as target</span>
+        </div>
+        <div class="spec-item">
+            <strong>Auto Detection</strong>
+            <span>Classification &amp; regression supported</span>
+        </div>
+        <div class="spec-item">
+            <strong>Instant EDA</strong>
+            <span>Insights, outliers &amp; charts generated</span>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

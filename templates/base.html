@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AutoML Studio{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% set ep = request.endpoint %}
+    {% set step_order = {'upload': 1, 'configure': 2, 'train': 3} %}
+    {% set current_step = step_order.get(ep, 1) %}
+
+    <div class="studio-shell">
+        <aside class="studio-sidebar">
+            <div class="sidebar-top">
+                <a href="{{ url_for('home') }}" class="brand">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </span>
+                    <span class="brand-name">AutoML Studio</span>
+                </a>
+
+                <nav class="pipeline-nav" aria-label="Workspace">
+                    <a href="{{ url_for('home') }}" class="nav-step nav-home">
+                        <span class="step-dot">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            </svg>
+                        </span>
+                        <span class="step-text">Overview</span>
+                    </a>
+
+                    <a href="{{ url_for('upload') }}"
+                       class="nav-step {{ 'is-active' if current_step == 1 else ('is-done' if current_step > 1 else '') }}">
+                        <span class="step-dot">1</span>
+                        <span class="step-text">Upload</span>
+                    </a>
+
+                    {% if session.get('session_id') %}
+                    <a href="{{ url_for('configure') }}"
+                       class="nav-step {{ 'is-active' if current_step == 2 else ('is-done' if current_step > 2 else '') }}">
+                        <span class="step-dot">2</span>
+                        <span class="step-text">Configure</span>
+                    </a>
+                    {% else %}
+                    <div class="nav-step is-disabled">
+                        <span class="step-dot">2</span>
+                        <span class="step-text">Configure</span>
+                    </div>
+                    {% endif %}
+
+                    <div class="nav-step {{ 'is-active' if current_step == 3 else 'is-disabled' }}">
+                        <span class="step-dot">3</span>
+                        <span class="step-text">Evaluate</span>
+                    </div>
+                </nav>
+            </div>
+
+            {% if ep != 'upload' and (session.get('filename') or session.get('target_column')) %}
+            <div class="sidebar-context">
+                {% if session.get('filename') %}
+                <div class="context-item">
+                    <span class="context-key">File</span>
+                    <span class="context-val" title="{{ session.get('filename') }}">{{ session.get('filename') }}</span>
+                </div>
+                {% endif %}
+                {% if session.get('target_column') %}
+                <div class="context-item">
+                    <span class="context-key">Target</span>
+                    <span class="context-val mono">{{ session.get('target_column') }}</span>
+                </div>
+                {% endif %}
+                {% if session.get('problem_type') %}
+                <div class="context-item">
+                    <span class="context-key">Task</span>
+                    <span class="context-val">{{ session.get('problem_type')|capitalize }}</span>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </aside>
+
+        <main class="studio-main">
+            <div class="main-inner">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-stack">
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <div class="chart-modal" id="chartModal" hidden>
+        <div class="chart-modal-backdrop" id="chartModalClose"></div>
+        <div class="chart-modal-content">
+            <button type="button" class="chart-modal-x" id="chartModalBtn" aria-label="Close">×</button>
+            <img id="chartModalImg" src="" alt="">
+            <p id="chartModalTitle"></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

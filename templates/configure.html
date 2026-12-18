@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Explore &amp; Target — AutoML Studio{% endblock %}
+{% block content %}
+
+<header class="page-head split-head">
+    <div>
+        <h1>{{ filename }}</h1>
+    </div>
+    <div class="kpi-row">
+        <div class="kpi-chip">
+            <span class="kpi-value mono">{{ rows }}</span>
+            <span class="kpi-name">Rows</span>
+        </div>
+        <div class="kpi-chip">
+            <span class="kpi-value mono">{{ columns|length }}</span>
+            <span class="kpi-name">Columns</span>
+        </div>
+        <div class="kpi-chip">
+            <span class="kpi-value mono">{{ summary.duplicate_rows }}</span>
+            <span class="kpi-name">Duplicates</span>
+        </div>
+    </div>
+</header>
+
+<div class="workspace-grid">
+    <div class="workspace-primary">
+        <section class="surface panel">
+            <div class="panel-head">
+                <h2>Data Insights</h2>
+            </div>
+            <div class="insights-list">
+                {% for insight in insights %}
+                <div class="insight-row">{{ insight }}</div>
+                {% endfor %}
+            </div>
+        </section>
+
+        {% if charts %}
+        <section class="surface panel">
+            <div class="panel-head">
+                <h2>Visualizations</h2>
+            </div>
+            <div class="charts-grid">
+                {% for chart in charts %}
+                <figure class="chart-tile">
+                    <figcaption>{{ chart.title }}</figcaption>
+                    <img src="{{ chart.image }}" alt="{{ chart.title }}" class="chart-zoomable">
+                </figure>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if outliers %}
+        <section class="surface panel">
+            <div class="panel-head">
+                <h2>Outliers</h2>
+            </div>
+            <div class="table-scroll">
+                <table class="studio-table">
+                    <thead>
+                        <tr>
+                            <th>Column</th>
+                            <th class="num">Count</th>
+                            <th class="num">% of Values</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in outliers %}
+                        <tr>
+                            <td class="mono">{{ item.column }}</td>
+                            <td class="num mono">{{ item.count }}</td>
+                            <td class="num mono">{{ item.percent }}%</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="surface panel">
+            <div class="panel-head panel-head-inline">
+                <h2>Columns</h2>
+                <input type="search" id="columnSearch" class="table-filter" placeholder="Filter columns..." aria-label="Filter columns">
+            </div>
+            <div class="table-scroll">
+                <table class="studio-table" id="columnsTable">
+                    <thead>
+                        <tr>
+                            <th>Column</th>
+                            <th>Type</th>
+                            <th class="num">Unique</th>
+                            <th class="num">Missing</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for col in columns %}
+                        <tr>
+                            <td class="mono strong-cell">{{ col.name }}</td>
+                            <td><span class="type-pill mono">{{ col.dtype }}</span></td>
+                            <td class="num mono">{{ col.unique_values }}</td>
+                            <td class="num mono">{{ col.missing }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <aside class="workspace-aside">
+        <form method="POST" action="{{ url_for('train') }}" class="surface panel sticky-panel train-form">
+            <div class="panel-head">
+                <h2>Target Column</h2>
+            </div>
+
+            <div class="form-stack">
+                <select name="target_column" id="targetSelect" class="studio-select" required aria-label="Target Column">
+                    <option value="" disabled selected>Select target column...</option>
+                    {% for col in columns %}
+                    <option value="{{ col.name }}">{{ col.name }} ({{ col.dtype }}, {{ col.unique_values }} unique)</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" class="btn btn-primary btn-block" data-loading-text="Training models...">Train Models</button>
+            </div>
+
+            <div class="aside-actions">
+                <a href="{{ url_for('upload') }}" class="text-link">Upload another CSV</a>
+            </div>
+        </form>
+    </aside>
+</div>
+
+{% endblock %}

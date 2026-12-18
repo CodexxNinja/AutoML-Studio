@@ -1,177 +1,197 @@
-<img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="30"> AutoML Studio
+# AutoML Studio
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=25&duration=3000&pause=1000&color=36BCF7&center=true&vCenter=true&width=650&lines=Build+Machine+Learning+Models;Explore+Data+with+Smart+Insights;Train.+Compare.+Understand.;Machine+Learning+Without+Writing+Code." alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=28&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=700&lines=Welcome+to+AutoML+Studio;Build+ML+Models+Without+Coding;Upload.+Analyze.+Train.+Predict." alt="AutoML Studio"/>
 
-Build. Train. Compare. Understand.
+### Machine Learning Made Simple.
 
-Machine Learning Without Writing Code.
+A smart, web-based AutoML platform that transforms raw CSV datasets into trained machine learning models — without writing a single line of ML code.
 
 <br/>
 
-
-
-
-
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/CodexxNinja/AutoML-Studio)
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-Web_Framework-black?style=for-the-badge&logo=flask)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Machine_Learning-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
 
 <br/>
 
-<img src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="420" alt="Coding animation"/>
+<img src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="450" alt="Coding animation"/>
 
 </div>
 
-About The Project
+---
 
-AutoML Studio is a web-based machine learning platform that allows anyone to build and evaluate machine learning models directly from CSV datasets without writing code.
+## ✦ What is AutoML Studio?
 
-Upload your dataset, explore its insights, select a target column, and let AutoML Studio handle preprocessing, model training, evaluation, and comparison — all through a simple Flask web interface.
+AutoML Studio simplifies the complete machine learning workflow.
 
-The goal: Make machine learning easier, faster, and more accessible.
+Instead of manually cleaning data, analyzing columns, selecting algorithms, and training models, users can perform everything through a single web application.
 
-Features
+**Just upload a CSV file, select what you want to predict, and let AutoML Studio do the rest.**
+
+<details>
+<summary><b>Why AutoML Studio?</b></summary>
+
+- No machine learning coding required.
+- Automated data analysis and preprocessing.
+- Multiple model training and comparison.
+- Visual model evaluation.
+- Beginner-friendly interface.
+
+</details>
+
+---
+
+## ✦ Explore Its Capabilities
 
 <div align="center">
 
-Feature
-
-Description
-
-📂
-
-CSV Upload — Upload datasets directly through the web interface.
-
-🔍
-
-Automated EDA — Analyze data types, missing values, duplicates, outliers, and correlations.
-
-💡
-
-Smart Insights — Generate meaningful plain-English observations.
-
-📊
-
-Data Visualization — Explore datasets through informative charts.
-
-🤖
-
-Auto Problem Detection — Automatically detect classification or regression tasks.
-
-⚙️
-
-Data Preprocessing — Handle missing values, scaling, and categorical encoding.
-
-🧠
-
-Model Training — Train three machine learning algorithms.
-
-🏆
-
-Model Leaderboard — Compare and rank model performance.
-
-📈
-
-Feature Importance — Understand important predictive features.
-
-🎯
-
-Confusion Matrix — Visualize classification performance.
-
-📝
-
-Model Report — Identify potential overfitting and class imbalance.
-
-💾
-
-Model Saving — Save the best-performing model using Joblib.
+### 01 / Data Understanding
 
 </div>
 
-How It Works
+| | |
+|---|---|
+| 📂 **CSV Upload** | Upload your dataset directly. |
+| 🔍 **Automated EDA** | Analyze data types, missing values, duplicates, and outliers. |
+| 💡 **Smart Insights** | Discover useful observations in plain English. |
+| 📊 **Visual Analytics** | Explore charts and correlation patterns. |
 
 <div align="center">
 
-       📂 Upload CSV Dataset
-                |
-                ▼
-       🔍 Automated Data Analysis
-                |
-                ▼
-       💡 Smart Insights & Charts
-                |
-                ▼
-       🎯 Select Target Column
-                |
-                ▼
-       🤖 Detect ML Problem Type
-                |
-                ▼
-       ⚙️ Automatic Preprocessing
-                |
-                ▼
-       🧠 Train Three ML Models
-                |
-                ▼
-       🏆 Compare Model Performance
-                |
-                ▼
-       📊 Explain & Evaluate Results
-                |
-                ▼
-       💾 Save Best Model
+### 02 / Automated Machine Learning
 
 </div>
 
-Technology Stack
+| | |
+|---|---|
+| 🎯 **Target Selection** | Choose the column you want to predict. |
+| 🤖 **Problem Detection** | Automatically identify classification or regression. |
+| ⚙️ **Data Preprocessing** | Imputation, scaling, and categorical encoding. |
+| 🧠 **Model Training** | Train and evaluate three model families. |
+| 🏆 **Leaderboard** | Rank models using suitable evaluation metrics. |
 
 <div align="center">
 
-Backend & Programming
-
-<img src="https://skillicons.dev/icons?i=python,flask" alt="Python and Flask"/>
-
-Data Science & Machine Learning
-
-<img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas"/> <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy"/> <img src="https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-learn"/> <img src="https://img.shields.io/badge/Joblib-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Joblib"/>
-
-Frontend & Visualization
-
-<img src="https://skillicons.dev/icons?i=html,css,js" alt="HTML CSS JavaScript"/> <img src="https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white" alt="Chart.js"/>
+### 03 / Model Evaluation
 
 </div>
 
-Machine Learning Algorithms
+| | |
+|---|---|
+| 📈 **Feature Importance** | Understand important predictive features. |
+| 🎯 **Confusion Matrix** | Examine classification performance. |
+| 📝 **Model Report** | Identify potential overfitting and class imbalance. |
+| 💾 **Model Saving** | Save the best-performing model using Joblib. |
 
-Algorithm
+---
 
-Application
+## ✦ The Workflow
 
-Linear Regression
+<div align="center">
 
-Regression
+<img src="https://img.shields.io/badge/STEP_01-Upload_CSV-0EA5E9?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/STEP_02-Analyze_Data-0EA5E9?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/STEP_03-Select_Target-0EA5E9?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/STEP_04-Train_Models-0EA5E9?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/STEP_05-Compare_Results-0EA5E9?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/STEP_06-Save_Model-0EA5E9?style=for-the-badge"/>
 
-Logistic Regression
+</div>
 
-Classification
+```text
+       ┌──────────────────────┐
+       │    Upload Dataset    │
+       └──────────┬───────────┘
+                  ▼
+       ┌──────────────────────┐
+       │  Automated EDA       │
+       │  Smart Insights      │
+       └──────────┬───────────┘
+                  ▼
+       ┌──────────────────────┐
+       │  Select Target       │
+       │  Detect Problem Type │
+       └──────────┬───────────┘
+                  ▼
+       ┌──────────────────────┐
+       │  Data Preprocessing  │
+       └──────────┬───────────┘
+                  ▼
+       ┌──────────────────────┐
+       │   Train ML Models    │
+       └──────────┬───────────┘
+                  ▼
+       ┌──────────────────────┐
+       │  Compare & Evaluate  │
+       └──────────┬───────────┘
+                  ▼
+       ┌──────────────────────┐
+       │   Save Best Model    │
+       └──────────────────────┘
+```
 
-Random Forest
+---
 
-Classification & Regression
+## ✦ Machine Learning Engine
 
-Decision Tree
+AutoML Studio supports three algorithm families.
 
-Classification & Regression
+<div align="center">
 
-The application trains the appropriate algorithms based on the detected problem type and ranks the resulting models using suitable evaluation metrics.
+<img src="https://img.shields.io/badge/01-Linear_Regression_%2F_Logistic_Regression-2563EB?style=for-the-badge"/>
+<br/>
+<img src="https://img.shields.io/badge/02-Random_Forest-16A34A?style=for-the-badge"/>
+<br/>
+<img src="https://img.shields.io/badge/03-Decision_Tree-9333EA?style=for-the-badge"/>
 
-Project Structure
+</div>
 
+The application selects the appropriate regression or classification variant where applicable, trains the models, and compares their performance.
+
+### Automated preprocessing
+
+- Missing values → Imputation
+- Numerical features → Scaling
+- Categorical features → Encoding
+- Processing → Scikit-learn Pipeline
+
+---
+
+## ✦ Technology Stack
+
+<div align="center">
+
+**CORE TECHNOLOGIES**
+
+<img src="https://skillicons.dev/icons?i=python,flask,html,css,js" alt="Core technologies"/>
+
+<br/><br/>
+
+**DATA SCIENCE & MACHINE LEARNING**
+
+<img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white"/>
+<img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white"/>
+<img src="https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white"/>
+<img src="https://img.shields.io/badge/Joblib-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white"/>
+
+</div>
+
+---
+
+## ✦ Project Architecture
+
+```text
 AutoML-Studio/
 │
-├── app.py                  # Flask application
-├── eda_engine.py           # Exploratory Data Analysis
-├── ml_engine.py            # ML training and evaluation
-├── report_engine.py        # Automated model reports
+├── app.py
+│
+├── eda_engine.py
+├── ml_engine.py
+├── report_engine.py
 │
 ├── templates/
 │   ├── base.html
@@ -189,71 +209,97 @@ AutoML-Studio/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
+```
 
-Installation & Setup
+---
 
-1. Clone the repository
+## ✦ Getting Started
 
+Get AutoML Studio running on your local machine.
+
+**1. Clone the repository**
+
+```bash
 git clone https://github.com/CodexxNinja/AutoML-Studio.git
+```
 
-2. Navigate to the project
+**2. Open the project directory**
 
+```bash
 cd AutoML-Studio
+```
 
-3. Create a virtual environment
+**3. Create a virtual environment**
 
+```bash
 python -m venv venv
+```
 
-4. Activate the environment
+**4. Activate the environment**
 
-Windows PowerShell:
-
+```powershell
 .\venv\Scripts\Activate.ps1
+```
 
-5. Install dependencies
+**5. Install dependencies**
 
+```bash
 pip install -r requirements.txt
+```
 
-6. Run the application
+**6. Launch AutoML Studio**
 
+```bash
 python app.py
-
-Open your browser:
-
-http://127.0.0.1:5000
-
-Future Enhancements
-
-Download trained models in .joblib format.
-
-Provide reusable Python prediction snippets.
-
-Display class-wise prediction probabilities.
-
-Support additional machine learning algorithms.
-
-Add advanced hyperparameter tuning.
-
-Improve model comparison and reporting.
-
-Author
+```
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=36BCF7&center=true&vCenter=true&width=400&lines=Varad+Paradkar;CSE+%7C+AI+%26+ML+Student" alt="Author"/>
+Open in your browser:
 
-
-
-Building projects. Exploring AI. Learning by creating.
+### http://127.0.0.1:5000
 
 </div>
 
+---
+
+## ✦ What's Next?
+
+Future development plans:
+
+- [ ] Download trained models as `.joblib` files.
+- [ ] Generate reusable Python prediction snippets.
+- [ ] Display class-wise prediction probabilities.
+- [ ] Integrate additional machine learning algorithms.
+- [ ] Add hyperparameter optimization.
+- [ ] Enhance model comparison and reporting.
+
+---
+
+## ✦ Meet the Developer
+
 <div align="center">
 
-⭐ If you find AutoML Studio useful, consider giving it a star!
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=24&pause=1000&color=38BDF8&center=true&vCenter=true&width=450&lines=Varad+Paradkar;CSE+%7C+AI+%26+ML+Student;Learning+by+Building." alt="Developer"/>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=36BCF7&height=100&section=footer" width="100%" alt="Footer"/>
+**Computer Science Engineering | Artificial Intelligence & Machine Learning**
 
-AutoML Studio — Making Machine Learning Simpler, One Dataset at a Time.
+<br/>
+
+[![GitHub](https://img.shields.io/badge/GitHub-CodexxNinja-181717?style=for-the-badge&logo=github)](https://github.com/CodexxNinja)
+
+</div>
+
+---
+
+<div align="center">
+
+### If you like this project, give it a ⭐!
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2563EB,100:06B6D4&height=120&section=footer" width="100%" alt="Footer"/>
+
+**AutoML Studio**
+
+*Making Machine Learning Simpler, One Dataset at a Time.*
 
 </div>

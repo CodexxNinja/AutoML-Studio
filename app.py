@@ -1,3 +1,4 @@
+
 from ml_engine import train_and_evaluate
 from eda_engine import analyze_dataframe, generate_insights, detect_outliers, generate_eda_charts
 from report_engine import build_report_payload, generate_csv_report, generate_pdf_report
@@ -9,13 +10,19 @@ import pandas as pd
 import json
 import os
 import uuid
+import tempfile
 
 load_dotenv()
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
-app.config['UPLOAD_FOLDER'] = 'uploads'
-app.config['MODELS_FOLDER'] = 'models'
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY') or 'automl-studio-dev-key'
+
+# Vercel serverless functions have a read-only filesystem.
+# /tmp is writable, so store temporary uploads and generated files there.
+TEMP_FOLDER = os.path.join(tempfile.gettempdir(), 'automl_studio')
+
+app.config['UPLOAD_FOLDER'] = os.path.join(TEMP_FOLDER, 'uploads')
+app.config['MODELS_FOLDER'] = os.path.join(TEMP_FOLDER, 'models')
 app.config['MAX_CONTENT_LENGTH'] = 15 * 1024 * 1024  # 15MB
 
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
@@ -50,10 +57,13 @@ def get_model_download_name(filename):
 
 def build_usage_snippet(df, feature_columns, model_filename, problem_type):
     sample_row = {}
+
     if not df.empty:
         first_valid = df[feature_columns].bfill().iloc[0]
+
         for col in feature_columns:
             val = first_valid[col]
+
             if pd.isna(val):
                 sample_row[col] = 0
             elif hasattr(val, 'item'):
@@ -63,7 +73,10 @@ def build_usage_snippet(df, feature_columns, model_filename, problem_type):
     else:
         sample_row = {col: 0 for col in feature_columns}
 
-    sample_lines = ',\n    '.join(f'{repr(k)}: {repr(v)}' for k, v in sample_row.items())
+    sample_lines = ',\n    '.join(
+        f'{repr(k)}: {repr(v)}' for k, v in sample_row.items()
+    )
+
     decode_block = (
         '\nlabel_map = bundle.get("label_map")\n'
         'if label_map:\n'
@@ -88,7 +101,13 @@ def build_usage_snippet(df, feature_columns, model_filename, problem_type):
 
 
 def clear_experiment_session():
-    for key in ('session_id', 'filename', 'target_column', 'problem_type', 'feature_columns'):
+    for key in (
+        'session_id',
+        'filename',
+        'target_column',
+        'problem_type',
+        'feature_columns'
+    ):
         session.pop(key, None)
 
 
@@ -100,6 +119,7 @@ def home():
 @app.route('/upload', methods=['GET', 'POST'])
 def upload():
     if request.method == 'POST':
+
         if 'file' not in request.files or request.files['file'].filename == '':
             flash('Please select a CSV file.', 'error')
             return redirect(url_for('upload'))
@@ -112,14 +132,19 @@ def upload():
 
         try:
             clear_experiment_session()
+
             session_id = str(uuid.uuid4())[:8]
             filepath = get_dataset_path(session_id)
+
             file.save(filepath)
 
             df = pd.read_csv(filepath)
 
             if df.empty or df.shape[1] < 2:
-                flash('Dataset must have at least 2 columns (features + target).', 'error')
+                flash(
+                    'Dataset must have at least 2 columns (features + target).',
+                    'error'
+                )
                 os.remove(filepath)
                 return redirect(url_for('upload'))
 
@@ -139,11 +164,13 @@ def upload():
 @app.route('/configure')
 def configure():
     session_id = session.get('session_id')
+
     if not session_id:
         flash('Please upload a dataset first.', 'error')
         return redirect(url_for('upload'))
 
     filepath = get_dataset_path(session_id)
+
     if not os.path.exists(filepath):
         flash('Your session expired. Please upload again.', 'error')
         return redirect(url_for('upload'))
@@ -151,6 +178,7 @@ def configure():
     df = pd.read_csv(filepath)
 
     columns_info = []
+
     for col in df.columns:
         columns_info.append({
             'name': col,
@@ -175,19 +203,27 @@ def configure():
         charts=charts
     )
 
+
 @app.route('/train', methods=['POST'])
 def train():
     session_id = session.get('session_id')
+
     if not session_id:
         flash('Please upload a dataset first.', 'error')
         return redirect(url_for('upload'))
 
     target_column = request.form.get('target_column')
+
     if not target_column:
         flash('Please select a target column.', 'error')
         return redirect(url_for('configure'))
 
     filepath = get_dataset_path(session_id)
+
+    if not os.path.exists(filepath):
+        flash('Your session expired. Please upload again.', 'error')
+        return redirect(url_for('upload'))
+
     df = pd.read_csv(filepath)
 
     if target_column not in df.columns:
@@ -195,20 +231,37 @@ def train():
         return redirect(url_for('configure'))
 
     try:
-        results = train_and_evaluate(df, target_column, session_id, app.config['MODELS_FOLDER'])
+        results = train_and_evaluate(
+            df,
+            target_column,
+            session_id,
+            app.config['MODELS_FOLDER']
+        )
+
         session['problem_type'] = results['problem_type']
         session['feature_columns'] = results['feature_columns']
         session['target_column'] = results['target_column']
 
         summary = analyze_dataframe(df)
         insights = generate_insights(df, summary)
-        report_payload = build_report_payload(session.get('filename'), summary, insights, results)
+
+        report_payload = build_report_payload(
+            session.get('filename'),
+            summary,
+            insights,
+            results
+        )
+
         with open(get_report_path(session_id), 'w', encoding='utf-8') as f:
             json.dump(report_payload, f)
 
         model_filename = get_model_download_name(session.get('filename'))
+
         usage_snippet = build_usage_snippet(
-            df, results['feature_columns'], model_filename, results['problem_type']
+            df,
+            results['feature_columns'],
+            model_filename,
+            results['problem_type']
         )
 
         return render_template(
@@ -227,32 +280,42 @@ def train():
 @app.route('/download-model')
 def download_model():
     session_id = session.get('session_id')
+
     if not session_id:
         flash('Please upload a dataset and train a model first.', 'error')
         return redirect(url_for('upload'))
 
     model_path = get_model_path(session_id)
+
     if not os.path.exists(model_path):
         flash('No trained model found. Please train a model first.', 'error')
         return redirect(url_for('configure'))
 
     download_name = get_model_download_name(session.get('filename'))
-    return send_file(model_path, as_attachment=True, download_name=download_name)
+
+    return send_file(
+        model_path,
+        as_attachment=True,
+        download_name=download_name
+    )
 
 
 @app.route('/download-report/<fmt>')
 def download_report(fmt):
     session_id = session.get('session_id')
+
     if not session_id:
         flash('Please upload a dataset and train a model first.', 'error')
         return redirect(url_for('upload'))
 
     report_path = get_report_path(session_id)
+
     if not os.path.exists(report_path):
         flash('No experiment report found. Please train a model first.', 'error')
         return redirect(url_for('configure'))
 
     fmt = fmt.lower()
+
     if fmt not in ('pdf', 'csv'):
         flash('Unsupported report format. Choose PDF or CSV.', 'error')
         return redirect(url_for('configure'))
@@ -261,8 +324,10 @@ def download_report(fmt):
         report_data = json.load(f)
 
     stem = get_dataset_stem(session.get('filename'))
+
     if fmt == 'pdf':
         buf = generate_pdf_report(report_data)
+
         return send_file(
             buf,
             as_attachment=True,
@@ -271,6 +336,7 @@ def download_report(fmt):
         )
 
     buf = generate_csv_report(report_data)
+
     return send_file(
         buf,
         as_attachment=True,
@@ -283,8 +349,14 @@ def download_report(fmt):
 @app.errorhandler(413)
 def handle_file_too_large(_err):
     clear_experiment_session()
+
     max_mb = app.config['MAX_CONTENT_LENGTH'] // (1024 * 1024)
-    flash(f'File is too large. Please upload a CSV file smaller than {max_mb} MB.', 'error')
+
+    flash(
+        f'File is too large. Please upload a CSV file smaller than {max_mb} MB.',
+        'error'
+    )
+
     return render_template('upload.html'), 413
 
 
